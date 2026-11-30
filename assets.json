@@ -4,8 +4,8 @@
   "kaggle_url": "https://www.kaggle.com/datasets/marwanmezr/himdal-weights",
   "files": [
     {
-      "name": "best.pt",
-      "dest": "assets/mammography/best.pt",
+      "name": "himdal_mammo_bundle.pt",
+      "dest": "assets/mammography/himdal_mammo_bundle.pt",
       "env": "HIMDAL_BUNDLE",
       "required": true,
       "owner": "Marwan (this project): ConvNeXt-Tiny weights + Platt calibration + thresholds",
