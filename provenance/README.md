@@ -10,7 +10,7 @@ Small records stay inside the component repositories (pinned by the submodules),
 | Selected phase and validation AUCs | `components/mammography/Output/training/final/final.json` |
 | Thresholds, calibration (Platt a, b) | inside `assets/mammography/himdal_mammo_bundle.pt` (keys `thresholds` and `calibration`) |
 | Clinical splits | `components/clinical/data/04_splits/` |
-| Clinical experiments and model metadata | `components/clinical/EXPERIMENTS_AND_RESULTS.md`, `MODELS.md`, `models/` |
+| Clinical experiments and model metadata | `components/clinical/docs/EXPERIMENTS_AND_RESULTS.md`, `components/clinical/docs/MODELS.md`, `components/clinical/models/` |
 | Sample patient for the smoke test | `provenance/sample_patient.json` |
 | Clinical baseline on the maintainer's machine | `provenance/expected_clinical.json` (create with `python scripts/smoke_test.py --record`) |
 

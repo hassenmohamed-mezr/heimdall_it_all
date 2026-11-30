@@ -19,9 +19,9 @@
 
 ## Clinical-risk model (`components/clinical`)
 
-**Data.** BCSC Risk Estimation Dataset (https://www.bcsc-research.org/index.php/datasets/rfdataset). Download it from BCSC (their terms apply) and keep the raw `risk.csv` out of git (already ignored). Derived splits live in the repo under `data/04_splits/`; documentation under `docs/dataset/` and `DATA_DOCUMENTATION.md`.
+**Data.** BCSC Risk Estimation Dataset (https://www.bcsc-research.org/index.php/datasets/rfdataset). Download it from BCSC (their terms apply) and keep the raw `risk.csv` out of git (already ignored). Derived splits live in the repo under `data/04_splits/`; documentation under `docs/dataset/` and `docs/DATA_DOCUMENTATION.md`.
 
-**Models.** Logistic regression, gradient boosting, MLP and random forest, each calibrated (sigmoid), averaged with weights into `weighted_average`: a 1-year probability of breast cancer after a screening mammogram. Trained models and encoders are in the repo (`models/`). Details: `MODELS.md`, `EXPERIMENTS_AND_RESULTS.md`, `INFERENCE.md`. Pinned: scikit-learn 1.9.1, numpy 2.5.4, pandas 3.1.0, joblib 1.6.0.
+**Models.** Logistic regression, gradient boosting, MLP and random forest, each calibrated (sigmoid), averaged with weights into `weighted_average`: a 1-year probability of breast cancer after a screening mammogram. Trained models and encoders are in the repo (`models/`). Details: `docs/MODELS.md`, `docs/EXPERIMENTS_AND_RESULTS.md`, `docs/INFERENCE.md`. Pinned: scikit-learn 1.9.1, numpy 2.5.4, pandas 3.1.0, joblib 1.6.0.
 
 ## Reproducing
 - Clinical: `docs` in that repo (`python -m src.data.load_splits`, `python -m src.preprocessing.fit_preprocessing`, `python -m src.training.cv --with-train`).

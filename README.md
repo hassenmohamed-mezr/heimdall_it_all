@@ -6,11 +6,14 @@ A research prototype of a **doctor-facing breast-cancer decision-support system*
 
 ## Run it (Windows)
 
-1. Install **Python 3.14 or 3.15** (3.11+ may work) and **git**.
-2. `git clone --recurse-submodules https://github.com/hassenmohamed-mezr/heimdall.git`
-3. Double-click **`start.bat`**. First run: it installs three isolated environments (~8-10 GB, mostly PyTorch), downloads the weights, asks once for your free [Groq key](https://console.groq.com/keys), starts everything and opens `http://127.0.0.1:8000`.
+1. Install **Python 3.14 or newer** and **Git**. An NVIDIA GPU is optional; CPU works.
+2. `git clone --recurse-submodules https://github.com/hassenmohamed-mezr/heimdall_it_all.git`
+3. Double-click **`install.bat` once**. It installs Python packages, downloads the components and weights (about 10 GB), asks for your [Groq key](https://console.groq.com/keys), and creates three desktop icons: **HIMDAL**, **HIMDAL (phone)**, and **Stop HIMDAL**.
+4. After setup, use the **HIMDAL** desktop icon.
 
 Linux/macOS: `./start.sh`. Stop with Ctrl+C in the window, or `stop.bat`.
+
+In PowerShell, run `.\start.bat`; in Command Prompt, run `start.bat`.
 
 | Command | What it does |
 |---|---|
@@ -23,10 +26,17 @@ Linux/macOS: `./start.sh`. Stop with Ctrl+C in the window, or `stop.bat`.
 
 ## Phone access
 
-1. Once, open PowerShell **as Administrator** and run:
-   `New-NetFirewallRule -DisplayName "HIMDAL 8000" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Private`
-2. In PowerShell, run `.\start.bat --lan` (type the `.\` prefix).
-3. Open the printed address on your phone on the same Wi-Fi. The PC must stay on and awake, and the Windows network must be set to **Private**.
+Use the **HIMDAL (phone)** desktop icon or run `start.bat --lan`. Only the backend listens on `0.0.0.0` (port 8000); the clinical and mammography services remain on localhost.
+
+Once, in PowerShell **as Administrator**, allow TCP port 8000 on the private profile:
+
+`netsh advfirewall firewall add rule name="HIMDAL 8000" dir=in action=allow protocol=TCP localport=8000 profile=private`
+
+Then open `http://<PC-IP>:8000` on your phone. There is no login: use only on a trusted network and with synthetic data only.
+
+## Updating
+
+Run `update.bat`. It updates components using fast-forward only and skips components with dirty or diverged changes.
 
 GPU mode needs an NVIDIA driver that supports CUDA 13.x (the pinned PyTorch is `+cu130`). Otherwise the launcher uses CPU and says so.
 
