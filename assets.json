@@ -1,11 +1,11 @@
 {
   "_comment": "Weights and external code that are NOT stored in git. Fill kaggle_dataset after uploading, then run: python scripts/fetch_assets.py --write-manifest (computes size + sha256 from the files in assets/mammography).",
-  "kaggle_dataset": "OWNER/SLUG",
-  "kaggle_url": "https://www.kaggle.com/datasets/OWNER/SLUG",
+  "kaggle_dataset": "marwanmezr/himdal-weights",
+  "kaggle_url": "https://www.kaggle.com/datasets/marwanmezr/himdal-weights",
   "files": [
     {
-      "name": "himdal_mammo_bundle.pt",
-      "dest": "assets/mammography/himdal_mammo_bundle.pt",
+      "name": "best.pt",
+      "dest": "assets/mammography/best.pt",
       "env": "HIMDAL_BUNDLE",
       "required": true,
       "owner": "Marwan (this project): ConvNeXt-Tiny weights + Platt calibration + thresholds",
