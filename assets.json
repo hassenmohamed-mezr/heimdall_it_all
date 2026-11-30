@@ -2,6 +2,7 @@
   "_comment": "Weights and external code that are NOT stored in git. Fill kaggle_dataset after uploading, then run: python scripts/fetch_assets.py --write-manifest (computes size + sha256 from the files in assets/mammography).",
   "kaggle_dataset": "marwanmezr/himdal-weights",
   "kaggle_url": "https://www.kaggle.com/datasets/marwanmezr/himdal-weights",
+  "kaggle_version": 4,
   "files": [
     {
       "name": "himdal_mammo_bundle.pt",
@@ -9,8 +10,8 @@
       "env": "HIMDAL_BUNDLE",
       "required": true,
       "owner": "Marwan (this project): ConvNeXt-Tiny weights + Platt calibration + thresholds",
-      "size": null,
-      "sha256": null
+      "size": 111355043,
+      "sha256": "c4a6a6caa4c47e727b2cba1bf4b3a2cadae1df640e2dc645079fdbfd6388798b"
     },
     {
       "name": "yolox_nano_416_roi_torch.pth",

@@ -37,10 +37,12 @@ def _verify(path: Path, entry: dict) -> str:
     return "ok" if sha256_file(path) == entry["sha256"] else "mismatch"
 
 
-def _download_kaggle_zip(slug: str, target_dir: Path) -> bool:
+def _download_kaggle_zip(slug: str, target_dir: Path, version: int | None = None) -> bool:
     """Public Kaggle datasets can usually be fetched without credentials through this endpoint.
     If Kaggle answers 401/403 we fall back to kagglehub (needs a kaggle.json) and then to manual steps."""
     url = f"https://www.kaggle.com/api/v1/datasets/download/{slug}"
+    if version:
+        url += f"?datasetVersionNumber={version}"
     say(f"  downloading {url}")
     try:
         with urllib.request.urlopen(url, timeout=60) as r:
@@ -97,7 +99,7 @@ def ensure(check_only: bool = False, need_mammo: bool = True) -> bool:
             src = _find(MANUAL, e["name"]) or _find(staging, e["name"])
             if src is None and slug_ok:
                 staging.mkdir(parents=True, exist_ok=True)
-                if _download_kaggle_zip(slug, staging):
+                if _download_kaggle_zip(slug, staging, cfg.get("kaggle_version")):
                     src = _find(staging, e["name"])
             if src is not None:
                 shutil.copy2(src, dest)
