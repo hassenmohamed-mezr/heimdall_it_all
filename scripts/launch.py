@@ -55,10 +55,10 @@ def _run(cmd: list[str], **kw) -> None:
         raise SystemExit(f"command failed ({r.returncode}): {' '.join(map(str, cmd))}")
 
 
-def ensure_venv(name: str, req_file: Path, flavor: str = "", mammo_torch: str | None = None) -> None:
+def ensure_venv(name, req_file, flavor="", mammo_torch=None, extra=()):
     py = venv_python(name)
     stamp = VENVS / name / ".himdal_stamp"
-    want = hashlib.sha256((req_file.read_text(encoding="utf-8") + flavor + sys.version[:4]).encode()).hexdigest()
+    want = hashlib.sha256((req_file.read_text(encoding="utf-8") + flavor + sys.version[:4] + "|".join(extra)).encode()).hexdigest()
     if py.is_file() and stamp.is_file() and stamp.read_text().strip() == want:
         ok(f"{name}: environment ready")
         return
@@ -80,6 +80,8 @@ def ensure_venv(name: str, req_file: Path, flavor: str = "", mammo_torch: str | 
         _run(pip + ["-r", str(tmp)])
     else:
         _run(pip + ["-r", str(req_file)])
+    if extra:
+        _run(pip + list(extra))
     stamp.write_text(want)
     ok(f"{name}: installed")
 
@@ -88,6 +90,8 @@ def decide_device(args, cfg) -> str:
     forced = (cfg.get("HIMDAL_DEVICE") or "").strip().lower()
     if args.cpu or forced == "cpu":
         return "cpu"
+    if forced == "cuda":
+        return "cuda"
     if gpu_ok_for_pinned_torch():
         return "cuda"
     warn("no NVIDIA driver with CUDA 13.x found -> running the mammography model on CPU (slow: expect tens of seconds per image)")
@@ -210,7 +214,8 @@ def main() -> int:
 
     ensure_venv("backend", COMP / "backend" / "requirements.txt")
     if not a.mock:
-        ensure_venv("clinical", COMP / "clinical" / "requirements.txt")
+        ensure_venv("clinical", COMP / "clinical" / "requirements.txt",
+                    extra=("fastapi", "uvicorn", "python-multipart", "pydantic>=2"))
         ensure_venv("mammography", COMP / "mammography" / "requirements.txt", flavor=device,
                     mammo_torch="cpu" if device == "cpu" else None)
         fetch_assets.ensure()

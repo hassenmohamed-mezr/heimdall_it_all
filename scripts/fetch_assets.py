@@ -94,7 +94,7 @@ def ensure(check_only: bool = False, need_mammo: bool = True) -> bool:
             if st == "mismatch":
                 warn(f"{e['name']}: checksum mismatch, fetching again")
                 dest.unlink()
-            src = _find(MANUAL, e["name"])
+            src = _find(MANUAL, e["name"]) or _find(staging, e["name"])
             if src is None and slug_ok:
                 staging.mkdir(parents=True, exist_ok=True)
                 if _download_kaggle_zip(slug, staging):

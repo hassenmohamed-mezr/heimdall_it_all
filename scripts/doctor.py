@@ -61,7 +61,8 @@ def run(mock: bool = False, quiet: bool = False) -> bool:
             warn("no NVIDIA GPU/driver detected -> CPU mode")
         free = shutil.disk_usage(ROOT).free / 2**30
         (ok if free > 12 else warn)(f"{free:.0f} GB free disk (first install needs ~8-10 GB, mostly PyTorch)")
-        fetch_assets.ensure(check_only=True)
+        if not fetch_assets.ensure(check_only=True):
+            problems += 1
         if not (parse_env(ROOT / ".env").get("GROQ_API_KEY") or cfg.get("GROQ_API_KEY")):
             warn("GROQ_API_KEY not set yet (the launcher will ask for it)")
     for n, p in ports(cfg).items():

@@ -85,7 +85,7 @@ def cuda_version() -> tuple[int, int] | None:
         out = subprocess.run([exe], capture_output=True, text=True, timeout=15).stdout
     except Exception:
         return None
-    m = re.search(r"CUDA Version:\s*(\d+)\.(\d+)", out)
+    m = re.search(r"CUDA (?:UMD )?Version:\s*(\d+)\.(\d+)", out)
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
