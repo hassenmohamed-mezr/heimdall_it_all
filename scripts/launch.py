@@ -2,6 +2,7 @@
 
     python scripts/launch.py                run everything (first run installs; later runs start in seconds)
     python scripts/launch.py --mock         UI + backend only, canned tool results, no models, no GPU
+    python scripts/launch.py --lan          also reachable from your phone on the same Wi-Fi
     python scripts/launch.py --cpu          force CPU for the mammography model
     python scripts/launch.py --setup-only   install/fetch but do not start
     python scripts/launch.py --stop         stop services left running
@@ -182,10 +183,23 @@ def status() -> None:
             warn(f"{name:12s} {url}  not answering")
 
 
+def lan_ip():
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("10.255.255.255", 1))
+        return s.getsockname()[0]
+    except Exception:
+        return None
+    finally:
+        s.close()
+
+
 # ------------------------------------------------------------------ main
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--lan", action="store_true", help="make the web page reachable from other devices on your Wi-Fi (e.g. a phone)")
     ap.add_argument("--cpu", action="store_true")
     ap.add_argument("--setup-only", action="store_true")
     ap.add_argument("--no-browser", action="store_true")
@@ -245,7 +259,7 @@ def main() -> int:
                 "RISK_URL": f"http://127.0.0.1:{P['clinical']}", "MAMMO_URL": f"http://127.0.0.1:{P['mammography']}"}
         if a.mock:
             benv["MOCK_TOOLS"] = "1"
-        b = start("backend", [str(venv_python("backend")), "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(P["backend"])],
+        b = start("backend", [str(venv_python("backend")), "-m", "uvicorn", "app.main:app", "--host", ("0.0.0.0" if a.lan else "127.0.0.1"), "--port", str(P["backend"])],
                   COMP / "backend", benv, pids)
         procs.append(("backend", b))
 
@@ -257,6 +271,10 @@ def main() -> int:
                 raise SystemExit(1)
         url = f"http://127.0.0.1:{P['backend']}/"
         say(f"\n  HIMDAL is running ->  {url}\n  (research use only; press Ctrl+C here to stop everything)\n")
+        if a.lan:
+            ip = lan_ip()
+            say(f"  From your phone (same Wi-Fi): http://{ip}:{P['backend']}/" if ip else "  --lan is on, but the PC's Wi-Fi address could not be detected: run ipconfig and use the IPv4 address with the port.")
+            warn("--lan: anyone on your network can open this page and use your Groq quota. There is no login. Use synthetic data only and a trusted network.")
         if not a.no_browser:
             webbrowser.open(url)
         while True:

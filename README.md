@@ -15,10 +15,18 @@ Linux/macOS: `./start.sh`. Stop with Ctrl+C in the window, or `stop.bat`.
 | Command | What it does |
 |---|---|
 | `start.bat --mock` | UI + chat only, with canned tool results. No models, no GPU, no weights. Good for a first look. |
+| `start.bat --lan` | Also reachable from your phone on the same Wi-Fi; opens port 8000 to your network, so use trusted networks and synthetic data only. |
 | `start.bat --cpu` | Force CPU for the mammography model (slow but works anywhere). |
 | `python scripts/doctor.py` | Tells you what is missing (Python, git, driver, weights, ports, UI mock flag). |
 | `python scripts/smoke_test.py` | Checks the running system; `--image FILE` also tests the mammography model. |
 | `python scripts/launch.py --status` | Which services answer. |
+
+## Phone access
+
+1. Once, open PowerShell **as Administrator** and run:
+   `New-NetFirewallRule -DisplayName "HIMDAL 8000" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Private`
+2. In PowerShell, run `.\start.bat --lan` (type the `.\` prefix).
+3. Open the printed address on your phone on the same Wi-Fi. The PC must stay on and awake, and the Windows network must be set to **Private**.
 
 GPU mode needs an NVIDIA driver that supports CUDA 13.x (the pinned PyTorch is `+cu130`). Otherwise the launcher uses CPU and says so.
 
