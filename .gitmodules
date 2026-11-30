@@ -1,0 +1,12 @@
+[submodule "components/ui"]
+	path = components/ui
+	url = https://github.com/hassenmohamed-mezr/Heimdall_UI.git
+[submodule "components/backend"]
+	path = components/backend
+	url = https://github.com/hassenmohamed-mezr/himdal-backend.git
+[submodule "components/clinical"]
+	path = components/clinical
+	url = https://github.com/hassenmohamed-mezr/bcsc-clinical-risk-research.git
+[submodule "components/mammography"]
+	path = components/mammography
+	url = https://github.com/hassenmohamed-mezr/mammogram-cancer-classifier.git
