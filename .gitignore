@@ -1,0 +1,9 @@
+.env
+.venvs/
+.run/
+logs/
+assets/*
+!assets/.gitkeep
+__pycache__/
+*.pyc
+# components/ are git submodules (see .gitmodules) - never commit their contents here

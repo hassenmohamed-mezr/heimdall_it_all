@@ -1,0 +1,13 @@
+{
+  "age": 55,
+  "bmi": 27.5,
+  "has_given_birth": true,
+  "age_at_first_birth": 26,
+  "is_postmenopausal": true,
+  "menopause_type": "natural",
+  "currently_on_hrt": false,
+  "first_degree_relatives_with_breast_cancer": "1",
+  "breast_density": "heterogeneously dense",
+  "prior_breast_procedure": false,
+  "last_mammogram_result": "negative"
+}
