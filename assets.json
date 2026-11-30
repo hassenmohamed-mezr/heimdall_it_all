@@ -19,8 +19,8 @@
       "required": false,
       "owner": "dangnh0611 (NOT this project): YOLOX-nano breast ROI detector from the RSNA 2022 winning solution",
       "note": "Without it the service falls back to a simple Otsu crop, which is less reliable.",
-      "size": null,
-      "sha256": null
+      "size": 7580121,
+      "sha256": "6a398733137663ba65889ccb6fa654f16c292c47ca84913adc074adb3e779582"
     }
   ],
   "git_sources": [
