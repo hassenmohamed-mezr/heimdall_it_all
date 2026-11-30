@@ -219,6 +219,8 @@ def main() -> int:
     ensure_env_file(a.mock)
     cfg = env_cfg()
     P = ports(cfg)
+    if not a.mock:
+        fetch_assets.ensure()
     if not a.skip_doctor:
         import doctor
         if not doctor.run(mock=a.mock, quiet=True):
@@ -232,10 +234,11 @@ def main() -> int:
                     extra=("fastapi", "uvicorn", "python-multipart", "pydantic>=2"))
         ensure_venv("mammography", COMP / "mammography" / "requirements.txt", flavor=device,
                     mammo_torch="cpu" if device == "cpu" else None)
-        fetch_assets.ensure()
     if a.setup_only:
         say("\nSetup finished."); return 0
 
+    if (RUN / "pids.json").exists():
+        stop_all()
     busy = [f"{n}:{p}" for n, p in P.items() if (n == "backend" or not a.mock) and not port_free(p)]
     if busy:
         sys.exit(f"Port(s) already in use: {', '.join(busy)}. Run `python scripts/launch.py --stop`, or change HIMDAL_PORT_* in .env.")
