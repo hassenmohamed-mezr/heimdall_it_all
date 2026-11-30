@@ -120,9 +120,10 @@ def main() -> int:
         import fetch_assets
         fetch_assets.ensure()
 
-    if updated and a.commit:
-        git("add", *[f"components/{k}" for k in updated])
-        r = git("commit", "-m", "Update components: " + ", ".join(updated))
+    moved = [k for k in COMPONENTS if git("status", "--porcelain", "--", f"components/{k}").stdout.strip()]
+    if moved and a.commit:
+        git("add", *[f"components/{k}" for k in moved])
+        r = git("commit", "-m", "Update components: " + ", ".join(moved))
         (ok if r.returncode == 0 else warn)("recorded new versions in the umbrella repo" if r.returncode == 0 else r.stderr.strip()[:200])
         if a.push and r.returncode == 0:
             p = git("push")
