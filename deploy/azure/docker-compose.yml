@@ -34,9 +34,10 @@ services:
       RISK_URL: http://clinical:8001
       MAMMO_URL: http://mammography:8002
       UI_DIR: /srv/ui
-      SETTINGS_FROM_NETWORK: "0"
+      # The whole site is behind the Caddy login, so the Settings screen (Groq keys) may be used through it.
+      SETTINGS_FROM_NETWORK: "1"
     volumes:
-      - ./data:/app/data          # patients.json lives here (git-ignored, survives rebuilds)
+      - ./data:/app/data          # patients.json and groq_keys.json live here (git-ignored, survives rebuilds)
     depends_on:
       clinical: { condition: service_healthy }
       mammography: { condition: service_healthy }

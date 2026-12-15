@@ -10,6 +10,6 @@ RUN useradd -r -u 10001 himdal && mkdir -p /app/data && chown -R himdal /app/dat
 USER himdal
 ENV UI_DIR=/srv/ui
 EXPOSE 8000
-# Proxy headers are read from Caddy only (same Docker network). The key-settings screen stays local-only:
-# requests through the proxy are never "localhost", so keys come from GROQ_API_KEY in .env.
+# Proxy headers come from Caddy (same Docker network). docker-compose.yml sets SETTINGS_FROM_NETWORK=1 because the
+# whole site is behind the Caddy login; without the compose file the key screen stays local-only.
 CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
