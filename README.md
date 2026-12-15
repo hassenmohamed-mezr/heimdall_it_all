@@ -34,6 +34,10 @@ Once, in PowerShell **as Administrator**, allow TCP port 8000 on the private pro
 
 Then open `http://<PC-IP>:8000` on your phone. There is no login: use only on a trusted network and with synthetic data only.
 
+## Deploy on a server (Azure)
+
+Docker Compose on one Linux VM, behind HTTPS and a login: see [`deploy/azure/README.md`](deploy/azure/README.md).
+
 ## Updating
 
 Run `update.bat`. It updates components using fast-forward only and skips components with dirty or diverged changes.

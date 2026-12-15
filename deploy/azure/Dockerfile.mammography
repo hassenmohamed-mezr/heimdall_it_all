@@ -1,0 +1,26 @@
+# HIMDAL mammography service, CPU build (Azure VMs without GPU). Build context: repo root.
+# Weights are NOT baked in: ./assets is mounted read-only (see docker-compose.yml).
+FROM python:3.14-slim
+ENV PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 build-essential \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY components/mammography/requirements.txt /tmp/requirements.txt
+# CPU torch: the pinned version without "+cu130" from the CPU index; if that exact pin is missing, the latest CPU build
+# (the Windows launcher does the same). Then everything else from PyPI.
+RUN set -e; \
+    TORCH=$(grep -E '^\s*torch==' /tmp/requirements.txt | sed -E 's/\+cu[0-9]+//'); \
+    VISION=$(grep -E '^\s*torchvision==' /tmp/requirements.txt | sed -E 's/\+cu[0-9]+//'); \
+    pip install "$TORCH" "$VISION" --index-url https://download.pytorch.org/whl/cpu \
+      || pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu; \
+    grep -vE '^\s*(torch|torchvision)==|^\s*--extra-index-url' /tmp/requirements.txt > /tmp/rest.txt; \
+    pip install -r /tmp/rest.txt
+COPY components/mammography/ /app/
+RUN useradd -r -u 10001 himdal
+USER himdal
+ENV HIMDAL_DEVICE=cpu \
+    HIMDAL_BUNDLE=/assets/mammography/himdal_mammo_bundle.pt \
+    HIMDAL_YOLOX=/assets/mammography/yolox_nano_416_roi_torch.pth \
+    HIMDAL_WINNER=/assets/mammography/kaggle_rsna_breast_cancer
+EXPOSE 8002
+CMD ["python", "-m", "uvicorn", "api.mammo_api:app", "--host", "0.0.0.0", "--port", "8002"]

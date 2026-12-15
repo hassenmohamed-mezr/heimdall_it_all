@@ -1,0 +1,15 @@
+# HIMDAL backend: FastAPI agent + Groq, and it serves the UI. Build context: repo root.
+FROM python:3.14-slim
+ENV PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /app
+COPY components/backend/requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt
+COPY components/backend/ /app/
+COPY components/ui/ /srv/ui/
+RUN useradd -r -u 10001 himdal && mkdir -p /app/data && chown -R himdal /app/data
+USER himdal
+ENV UI_DIR=/srv/ui
+EXPOSE 8000
+# Proxy headers are read from Caddy only (same Docker network). The key-settings screen stays local-only:
+# requests through the proxy are never "localhost", so keys come from GROQ_API_KEY in .env.
+CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]

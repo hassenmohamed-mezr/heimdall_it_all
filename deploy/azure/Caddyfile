@@ -1,0 +1,27 @@
+# HTTPS with an automatic Let's Encrypt certificate for HIMDAL_DOMAIN, and one shared login.
+# HIMDAL_DOMAIN, BASIC_AUTH_USER and BASIC_AUTH_HASH come from .env (set_password.sh writes the last two).
+{$HIMDAL_DOMAIN} {
+	encode zstd gzip
+
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+
+	request_body {
+		max_size 300MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	reverse_proxy backend:8000 {
+		transport http {
+			read_timeout 300s
+		}
+	}
+}

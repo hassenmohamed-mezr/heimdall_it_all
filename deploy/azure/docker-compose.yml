@@ -1,0 +1,64 @@
+# HIMDAL on one Linux server (Azure VM). Run from this folder:  docker compose up -d --build
+# Only Caddy is published (80/443, HTTPS + password). The three services talk on a private network.
+name: himdal
+
+x-health: &health
+  interval: 30s
+  timeout: 10s
+  retries: 5
+
+services:
+  clinical:
+    build: { context: ../.., dockerfile: deploy/azure/Dockerfile.clinical }
+    restart: unless-stopped
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/api/health', timeout=5)"]
+      start_period: 120s
+
+  mammography:
+    build: { context: ../.., dockerfile: deploy/azure/Dockerfile.mammography }
+    restart: unless-stopped
+    volumes:
+      - ../../assets:/assets:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/api/health', timeout=5)"]
+      start_period: 420s
+
+  backend:
+    build: { context: ../.., dockerfile: deploy/azure/Dockerfile.backend }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RISK_URL: http://clinical:8001
+      MAMMO_URL: http://mammography:8002
+      UI_DIR: /srv/ui
+      SETTINGS_FROM_NETWORK: "0"
+    volumes:
+      - ./data:/app/data          # patients.json lives here (git-ignored, survives rebuilds)
+    depends_on:
+      clinical: { condition: service_healthy }
+      mammography: { condition: service_healthy }
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      start_period: 30s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      backend: { condition: service_healthy }
+
+volumes:
+  caddy_data:
+  caddy_config:

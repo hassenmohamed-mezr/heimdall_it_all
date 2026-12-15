@@ -7,3 +7,7 @@ assets/*
 __pycache__/
 *.pyc
 # components/ are git submodules (see .gitmodules) - never commit their contents here
+
+# server deployment (deploy/azure)
+deploy/azure/.env
+deploy/azure/data/

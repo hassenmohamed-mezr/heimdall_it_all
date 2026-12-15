@@ -1,0 +1,18 @@
+# Build context for deploy/azure/Dockerfile.* is the repo root. Keep it small.
+.git
+**/.git
+.venvs
+.run
+logs
+assets
+presentation_screens
+shortcuts
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ipynb_checkpoints
+**/notebooks
+.env
+deploy/azure/.env
+deploy/azure/data
+components/backend/data/*.json
