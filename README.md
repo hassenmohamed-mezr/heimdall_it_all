@@ -34,6 +34,14 @@ Once, in PowerShell **as Administrator**, allow TCP port 8000 on the private pro
 
 Then open `http://<PC-IP>:8000` on your phone. There is no login: use only on a trusted network and with synthetic data only.
 
+## Share a demo link (free, from this computer)
+
+`share.bat` opens a public HTTPS link (Cloudflare quick tunnel, no account) to HIMDAL running on this PC, behind one login.
+
+1. Put `HIMDAL_AUTH_USER` and `HIMDAL_AUTH_HASH` (bcrypt) in `.env`. Without them `share.bat` refuses to open a link.
+2. Double-click `share.bat`. It starts HIMDAL if needed, installs `cloudflared` once (asks first), and prints the link.
+3. Ctrl+C closes the link; `stop.bat` stops HIMDAL. The link changes on every run and works only while the PC is on.
+
 ## Deploy on a server (Azure)
 
 Docker Compose on one Linux VM, behind HTTPS and a login: see [`deploy/azure/README.md`](deploy/azure/README.md).
