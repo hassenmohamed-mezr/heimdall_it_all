@@ -37,6 +37,19 @@ def healthy(port: int) -> bool:
         return False
 
 
+def login_enforced(port: int) -> bool:
+    """True only if the running backend answers 401 without the login (an older start would let everyone in)."""
+    import urllib.error
+    import urllib.request
+    try:
+        urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5)
+        return False
+    except urllib.error.HTTPError as e:
+        return e.code == 401
+    except Exception:
+        return False
+
+
 def start_himdal(port: int) -> bool:
     say("Starting HIMDAL in its own window (first start can take a few minutes) ...")
     py = [sys.executable, str(ROOT / "scripts" / "launch.py"), "--no-browser"]
@@ -77,6 +90,12 @@ def main() -> int:
         return 1
     else:
         ok("HIMDAL is running")
+
+    if not login_enforced(port):
+        bad("HIMDAL is running WITHOUT the login (it was started before the login was set).")
+        say("  Run stop.bat, then share.bat again. No link was opened.")
+        return 1
+    ok("login is on")
 
     say("Opening the public link ...")
     tunnel = subprocess.Popen([exe, "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{port}"],
