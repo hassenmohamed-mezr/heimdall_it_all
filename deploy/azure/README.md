@@ -1,7 +1,7 @@
 # Deploying HIMDAL on Azure (one Linux VM, Docker Compose)
 
 ```
- internet ──443──► Caddy (HTTPS + login) ──► backend :8000 (UI + agent)
+ internet ──443──► Caddy (HTTPS) ──► backend :8000 (home, sign-in, app, agent)
                                                 ├──► clinical    :8001
                                                 └──► mammography :8002 (CPU)
 ```
@@ -46,10 +46,10 @@ The second run fetches the submodules at their tested commits and the weights (a
 ## 3. Configure
 
 ```bash
-nano deploy/azure/.env               # HIMDAL_DOMAIN=..., BASIC_AUTH_USER=..., BASIC_AUTH_HASH='...'
+nano deploy/azure/.env               # HIMDAL_DOMAIN=..., HIMDAL_AUTH_USER=..., HIMDAL_AUTH_HASH='...'
 ```
 
-The login is one username and a bcrypt hash of the password (the password itself is never stored). To set a new one: `bash deploy/azure/set_password.sh`.
+The site opens on a public home page; everything else needs the sign-in page (one username, a bcrypt hash of the password; the password itself is never stored). To set a new one: `bash deploy/azure/set_password.sh`.
 
 Groq keys: after signing in, open Settings (gear icon) and add up to 10 keys; when one reaches its limit the next is used. They are saved on the VM in `deploy/azure/data/groq_keys.json`. A key in `GROQ_API_KEY` is optional.
 
@@ -71,7 +71,7 @@ Open `https://himdal-demo.westeurope.cloudapp.azure.com`, sign in, add a patient
 | Restart | `docker compose restart` |
 | Stop | `docker compose down` |
 | Update to the latest pushed version | `cd ../.. && git pull && git submodule update --init --recursive && cd deploy/azure && docker compose up -d --build` |
-| Change the password | `bash set_password.sh && docker compose up -d caddy` |
+| Change the password | `bash set_password.sh && docker compose up -d backend` |
 
 Patient records are kept in `deploy/azure/data/patients.json` on the VM (survives rebuilds; delete it to start clean). Certificates are kept in the `caddy_data` volume.
 

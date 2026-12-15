@@ -36,7 +36,7 @@ Then open `http://<PC-IP>:8000` on your phone. There is no login: use only on a 
 
 ## Share a demo link (free, from this computer)
 
-`share.bat` opens a public HTTPS link (Cloudflare quick tunnel, no account) to HIMDAL running on this PC, behind one login.
+`share.bat` opens a public HTTPS link (Cloudflare quick tunnel, no account) to HIMDAL running on this PC. The link opens a public home page; the app itself (`/app/`) needs the sign-in page.
 
 1. Put `HIMDAL_AUTH_USER` and `HIMDAL_AUTH_HASH` (bcrypt) in `.env`. Without them `share.bat` refuses to open a link.
 2. Double-click `share.bat`. It starts HIMDAL if needed, installs `cloudflared` once (asks first), and prints the link.

@@ -38,11 +38,12 @@ def healthy(port: int) -> bool:
 
 
 def login_enforced(port: int) -> bool:
-    """True only if the running backend answers 401 without the login (an older start would let everyone in)."""
+    """True only if the running backend refuses the app's API without the login (an older start would let everyone in).
+    The home page and /login are public on purpose; /api/settings/keys is not."""
     import urllib.error
     import urllib.request
     try:
-        urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5)
+        urllib.request.urlopen(f"http://127.0.0.1:{port}/api/settings/keys", timeout=5)
         return False
     except urllib.error.HTTPError as e:
         return e.code == 401
@@ -109,7 +110,7 @@ def main() -> int:
                     subprocess.run("clip", input=link, text=True, shell=True)
                 say("\n" + "=" * 64)
                 say(f"  HIMDAL link:  {link}")
-                say("  (copied to the clipboard) - sign in with your username and password")
+                say("  (copied to the clipboard) - the home page opens; press Sign in")
                 say("  Ctrl+C here closes the link. HIMDAL itself keeps running.")
                 say("=" * 64 + "\n")
             elif "ERR" in line and link is None:

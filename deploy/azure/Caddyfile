@@ -1,11 +1,7 @@
-# HTTPS with an automatic Let's Encrypt certificate for HIMDAL_DOMAIN, and one shared login.
-# HIMDAL_DOMAIN, BASIC_AUTH_USER and BASIC_AUTH_HASH come from .env (set_password.sh writes the last two).
+# HTTPS with an automatic Let's Encrypt certificate for HIMDAL_DOMAIN (from .env).
+# The login is HIMDAL's own sign-in page (HIMDAL_AUTH_USER / HIMDAL_AUTH_HASH in .env).
 {$HIMDAL_DOMAIN} {
 	encode zstd gzip
-
-	basic_auth {
-		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
-	}
 
 	request_body {
 		max_size 300MB
