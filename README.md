@@ -24,6 +24,10 @@ In PowerShell, run `.\start.bat`; in Command Prompt, run `start.bat`.
 | `python scripts/smoke_test.py` | Checks the running system; `--image FILE` also tests the mammography model. |
 | `python scripts/launch.py --status` | Which services answer. |
 
+## Arabic and English
+
+The button at the top of every page switches the whole interface between English and Arabic, laid out right to left. Reports for forms and images follow the interface; typed questions are answered in the language they were asked in.
+
 ## Show it with a ready clinic day
 
 On an empty day the screen offers **Load demo day** (also under the gear button). It fills the horizon with nine made-up patients: three above the line, three near it, three below. Their results were returned by the real models on 12 December 2026 and are replayed, so this works at once and without the models. A new form or image on any of them runs the real models. **Remove demo patients** clears them; your own patients are not touched.
