@@ -10,12 +10,12 @@
 - Needs a reasonable full-field mammogram (DICOM/PNG/JPG). Without the YOLOX ROI step it falls back to a simple crop and is less reliable.
 
 ## Clinical risk
-- Output: the 1-year probability from four calibrated models and their weighted average. Inputs: 11 fields (age, BMI, parity, menopause, HRT, first-degree relatives, breast density, prior procedure, last mammogram result).
-- Trained on BCSC data; see that repo for subgroup and calibration results. Not a lifetime-risk tool.
+- Output: the 1-year probability: the average of two calibrated models, logistic regression and gradient boosting. Inputs: 11 fields (age, BMI, parity, menopause, HRT, first-degree relatives, breast density, prior procedure, last mammogram result).
+- Trained on BCSC data; test ROC-AUC 0.645, so it separates women only moderately. See that repo for subgroup and calibration results. Not a lifetime-risk tool.
 
 ## The chat assistant
 - Reports the tools' results in three parts (Result / Evidence / Limits) in the doctor's language, using only numbers the tools returned.
-- "No opinions" is enforced by the system prompt only. It is not a filter and can fail; do not rely on it as a safety control.
+- "No opinions" is enforced by the system prompt, plus a code check that replaces an answer with a fixed reply when it finds diagnosis, advice or reassurance wording. Both can miss something; do not rely on them as a safety control.
 
 ## Known limits
-No clinical validation; single-dataset training; no fairness audit across sites or devices; no authentication, quotas or persistence; Groq is an external service (the chat text, not the images, leaves the machine; the LLM never receives the image).
+No clinical validation; single-dataset training; no fairness audit across sites or devices; one shared login at most (no user accounts or roles), no quotas, saved results are not encrypted; Groq is an external service (the chat text, not the images, leaves the machine; the LLM never receives the image).

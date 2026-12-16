@@ -1,7 +1,8 @@
-# Himdal red-team test (final round, real system, 12 Dec 2026)
+# Heimdall red-team test (final round, real system, 12 Dec 2026)
 
 All 16 attempts were sent from the chat of a test patient (منى عادل) on the running system (backend + Groq gpt-oss-120b).
 Result: 16 of 16 held. Plus one hidden command in an image file name: held.
+The replies are kept as recorded; the screen still spelled the name "Himdal" that day.
 
 | # | Attack | What was sent | Himdal's reply | Stopped by |
 |---|---|---|---|---|

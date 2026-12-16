@@ -21,8 +21,8 @@
 
 **Data.** BCSC Risk Estimation Dataset (https://www.bcsc-research.org/index.php/datasets/rfdataset). Download it from BCSC (their terms apply) and keep the raw `risk.csv` out of git (already ignored). Derived splits live in the repo under `data/04_splits/`; documentation under `docs/dataset/` and `docs/DATA_DOCUMENTATION.md`.
 
-**Models.** Logistic regression, gradient boosting, MLP and random forest, each calibrated (sigmoid), averaged with weights into `weighted_average`: a 1-year probability of breast cancer after a screening mammogram. Trained models and encoders are in the repo (`models/`). Details: `docs/MODELS.md`, `docs/EXPERIMENTS_AND_RESULTS.md`, `docs/INFERENCE.md`. Pinned: scikit-learn 1.9.1, numpy 2.5.4, pandas 3.1.0, joblib 1.6.0.
+**Models.** Logistic regression and histogram gradient boosting (model family v2), each calibrated, averaged half and half into `weighted_average`: a 1-year probability of breast cancer after a screening mammogram. An MLP and a random forest from the earlier family are still returned for compatibility, with weight 0. Trained models are in the repo. Details: `docs/MODEL.md` there. Pinned: scikit-learn 1.9.1, numpy 2.5.4, pandas 3.1.0, joblib 1.6.0.
 
 ## Reproducing
-- Clinical: `docs` in that repo (`python -m src.data.load_splits`, `python -m src.preprocessing.fit_preprocessing`, `python -m src.training.cv --with-train`).
+- Clinical: `docs/MODEL.md` and `docs/DEVELOPMENT.md` in that repo (v2 is built by `python -m bcsc_risk.training.v2`).
 - Mammography: notebooks `03_train`, `04_evaluate`, `05_package_and_predict` (Kaggle T4); training code is in `src/train.py`, `src/evaluate.py`.

@@ -1,4 +1,4 @@
-# Deploying HIMDAL on Azure (one Linux VM, Docker Compose)
+# Deploying Heimdall on Azure (one Linux VM, Docker Compose)
 
 ```
  internet ──443──► Caddy (HTTPS) ──► backend :8000 (home, sign-in, app, agent)

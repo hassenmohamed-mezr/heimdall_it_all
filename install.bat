@@ -1,10 +1,10 @@
 @echo off
 setlocal
-REM HIMDAL - full installer. Double-click once on a new PC: installs everything and creates the desktop icons.
+REM Heimdall - full installer. Double-click once on a new PC: installs everything and creates the desktop icons.
 cd /d "%~dp0"
-title HIMDAL installer
+title Heimdall installer
 echo.
-echo === HIMDAL installer ===
+echo === Heimdall installer ===
 
 set "PY="
 where py >nul 2>nul
@@ -48,15 +48,15 @@ echo [2/3] Creating the desktop icons...
 %PY% scripts\make_shortcut.py
 if errorlevel 1 (
   echo.
-  echo The icons could not be created. You can still start HIMDAL with start.bat.
+  echo The icons could not be created. You can still start Heimdall with start.bat.
   pause
   exit /b 1
 )
 
 echo.
-echo [3/3] Installation finished. Use the HIMDAL icon on your Desktop from now on.
+echo [3/3] Installation finished. Use the Heimdall icon on your Desktop from now on.
 echo.
-choice /c YN /m "Start HIMDAL now"
+choice /c YN /m "Start Heimdall now"
 if errorlevel 2 goto end
 call "%~dp0start.bat"
 :end

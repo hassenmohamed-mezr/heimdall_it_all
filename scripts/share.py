@@ -1,11 +1,11 @@
-"""Share HIMDAL over a public HTTPS link for a demo: Cloudflare quick tunnel (free, no account) + one login.
+"""Share Heimdall over a public HTTPS link for a demo: Cloudflare quick tunnel (free, no account) + one login.
 
     share.bat            (or: python scripts/share.py)
 
 1. Refuses to run unless HIMDAL_AUTH_USER and HIMDAL_AUTH_HASH are set in .env, so the link is never open.
-2. Starts HIMDAL in its own window if it is not running yet, and waits until it answers.
+2. Starts Heimdall in its own window if it is not running yet, and waits until it answers.
 3. Starts the tunnel and prints the https://....trycloudflare.com link (also copied to the clipboard).
-Ctrl+C closes the link. HIMDAL keeps running on this computer; stop it with stop.bat.
+Ctrl+C closes the link. Heimdall keeps running on this computer; stop it with stop.bat.
 The link changes every time; it works only while this window and the computer are on.
 """
 from __future__ import annotations
@@ -52,7 +52,7 @@ def login_enforced(port: int) -> bool:
 
 
 def start_himdal(port: int) -> bool:
-    say("Starting HIMDAL in its own window (first start can take a few minutes) ...")
+    say("Starting Heimdall in its own window (first start can take a few minutes) ...")
     py = [sys.executable, str(ROOT / "scripts" / "launch.py"), "--no-browser"]
     flags = subprocess.CREATE_NEW_CONSOLE if os.name == "nt" else 0
     subprocess.Popen(py, cwd=ROOT, creationflags=flags)
@@ -85,15 +85,15 @@ def main() -> int:
             return 1
 
     if healthy(port):
-        ok("HIMDAL is running")
+        ok("Heimdall is running")
     elif not start_himdal(port):
-        bad("HIMDAL did not start. See logs\\backend.log and the HIMDAL window.")
+        bad("Heimdall did not start. See logs\\backend.log and the Heimdall window.")
         return 1
     else:
-        ok("HIMDAL is running")
+        ok("Heimdall is running")
 
     if not login_enforced(port):
-        bad("HIMDAL is running WITHOUT the login (it was started before the login was set).")
+        bad("Heimdall is running WITHOUT the login (it was started before the login was set).")
         say("  Run stop.bat, then share.bat again. No link was opened.")
         return 1
     ok("login is on")
@@ -109,9 +109,9 @@ def main() -> int:
                 if os.name == "nt":
                     subprocess.run("clip", input=link, text=True, shell=True)
                 say("\n" + "=" * 64)
-                say(f"  HIMDAL link:  {link}")
+                say(f"  Heimdall link:  {link}")
                 say("  (copied to the clipboard) - the home page opens; press Sign in")
-                say("  Ctrl+C here closes the link. HIMDAL itself keeps running.")
+                say("  Ctrl+C here closes the link. Heimdall itself keeps running.")
                 say("=" * 64 + "\n")
             elif "ERR" in line and link is None:
                 say("  " + line.rstrip())

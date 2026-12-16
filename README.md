@@ -1,15 +1,15 @@
-# HIMDAL (heimdall)
+# Heimdall
 
-A research prototype of a **doctor-facing breast-cancer decision-support system**. A doctor fills a clinical form and/or uploads a mammogram, and a chat assistant reports what two models returned, in Arabic or English. It never gives a diagnosis, an opinion or a recommendation: the treating physician decides.
+A research prototype of a **doctor-facing breast-cancer decision-support system**. A doctor fills a clinical form and/or uploads a mammogram, and a chat assistant reports what two models returned, in Arabic or English. It is built not to give a diagnosis, an opinion or a recommendation: the treating physician decides.
 
-> **Research use only. Not a medical device. Not validated clinically.** Use synthetic or fully de-identified data only: there are no logins, no quotas and no encryption yet, and chat sessions live in memory.
+> **Research use only. Not a medical device. Not validated clinically.** Use synthetic or fully de-identified data only. One shared login can be switched on (needed for a public link), but there are no separate user accounts, no quotas, and nothing is encrypted on disk: the latest results of each patient are saved as plain text on this computer.
 
 ## Run it (Windows)
 
 1. Install **Python 3.14 or newer** and **Git**. An NVIDIA GPU is optional; CPU works.
 2. `git clone --recurse-submodules https://github.com/hassenmohamed-mezr/heimdall_it_all.git`
-3. Double-click **`install.bat` once**. It installs Python packages, downloads the components and weights (about 10 GB), asks for your [Groq key](https://console.groq.com/keys), and creates three desktop icons: **HIMDAL**, **HIMDAL (phone)**, and **Stop HIMDAL**.
-4. After setup, use the **HIMDAL** desktop icon.
+3. Double-click **`install.bat` once**. It installs Python packages, downloads the components and weights (about 10 GB), asks for your [Groq key](https://console.groq.com/keys), and creates three desktop icons: **Heimdall**, **Heimdall (phone)**, and **Stop Heimdall**.
+4. After setup, use the **Heimdall** desktop icon.
 
 Linux/macOS: `./start.sh`. Stop with Ctrl+C in the window, or `stop.bat`.
 
@@ -24,23 +24,40 @@ In PowerShell, run `.\start.bat`; in Command Prompt, run `start.bat`.
 | `python scripts/smoke_test.py` | Checks the running system; `--image FILE` also tests the mammography model. |
 | `python scripts/launch.py --status` | Which services answer. |
 
+## Show it with a ready clinic day
+
+On an empty day the screen offers **Load demo day** (also under the gear button). It fills the horizon with nine made-up patients: three above the line, three near it, three below. Their results were returned by the real models on 12 December 2026 and are replayed, so this works at once and without the models. A new form or image on any of them runs the real models. **Remove demo patients** clears them; your own patients are not touched.
+
+The demo mammograms are RSNA research images, so they are not in the repository. With the files `demo-1.jpg` ... `demo-9.jpg` (no 7) in `components/backend/data/demo/` they are shown; without them everything else still works.
+
+## What is saved, and how to delete it
+
+| What | Where |
+|---|---|
+| Names, phone numbers, chats | The browser (local storage) |
+| Latest results and recorded details, under the patient's phone number | `components/backend/data/patients.json`, so the assistant still knows them after a restart |
+| Groq keys added on the screen | `components/backend/data/groq_keys.json` |
+| Uploaded images | Not saved |
+
+**Remove patient** deletes her from both the browser and `patients.json`. The `data` folder is never committed to git.
+
 ## Phone access
 
-Use the **HIMDAL (phone)** desktop icon or run `start.bat --lan`. Only the backend listens on `0.0.0.0` (port 8000); the clinical and mammography services remain on localhost.
+Use the **Heimdall (phone)** desktop icon or run `start.bat --lan`. Only the backend listens on `0.0.0.0` (port 8000); the clinical and mammography services remain on localhost.
 
 Once, in PowerShell **as Administrator**, allow TCP port 8000 on the private profile:
 
-`netsh advfirewall firewall add rule name="HIMDAL 8000" dir=in action=allow protocol=TCP localport=8000 profile=private`
+`netsh advfirewall firewall add rule name="Heimdall 8000" dir=in action=allow protocol=TCP localport=8000 profile=private`
 
-Then open `http://<PC-IP>:8000` on your phone. There is no login: use only on a trusted network and with synthetic data only.
+Then open `http://<PC-IP>:8000` on your phone. Without `HIMDAL_AUTH_USER` and `HIMDAL_AUTH_HASH` in `.env` there is no login: use a trusted network and synthetic data only.
 
 ## Share a demo link (free, from this computer)
 
-`share.bat` opens a public HTTPS link (Cloudflare quick tunnel, no account) to HIMDAL running on this PC. The link opens a public home page; the app itself (`/app/`) needs the sign-in page.
+`share.bat` opens a public HTTPS link (Cloudflare quick tunnel, no account) to Heimdall running on this PC. The link opens a public home page; the app itself (`/app/`) needs the sign-in page.
 
 1. Put `HIMDAL_AUTH_USER` and `HIMDAL_AUTH_HASH` (bcrypt) in `.env`. Without them `share.bat` refuses to open a link.
-2. Double-click `share.bat`. It starts HIMDAL if needed, installs `cloudflared` once (asks first), and prints the link.
-3. Ctrl+C closes the link; `stop.bat` stops HIMDAL. The link changes on every run and works only while the PC is on.
+2. Double-click `share.bat`. It starts Heimdall if needed, installs `cloudflared` once (asks first), and prints the link.
+3. Ctrl+C closes the link; `stop.bat` stops Heimdall. The link changes on every run and works only while the PC is on.
 
 ## Deploy on a server (Azure)
 
@@ -56,7 +73,7 @@ GPU mode needs an NVIDIA driver that supports CUDA 13.x (the pinned PyTorch is `
 
 ```
  browser ──► backend :8000 (FastAPI + Groq tool calling; also serves the UI)
-                 ├──► clinical service    :8001  4 models averaged -> 1-year risk
+                 ├──► clinical service    :8001  logistic regression + gradient boosting, averaged -> 1-year risk
                  └──► mammography service :8002  YOLOX ROI -> ConvNeXt-Tiny -> calibrated score + Grad-CAM box
 ```
 

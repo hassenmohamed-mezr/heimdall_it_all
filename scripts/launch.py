@@ -1,4 +1,4 @@
-"""One-command launcher for HIMDAL.
+"""One-command launcher for Heimdall.
 
     python scripts/launch.py                run everything (first run installs; later runs start in seconds)
     python scripts/launch.py --mock         UI + backend only, canned tool results, no models, no GPU
@@ -212,7 +212,7 @@ def main() -> int:
     if a.status:
         status(); return 0
 
-    say("\n=== HIMDAL launcher ===")
+    say("\n=== Heimdall launcher ===")
     if sys.version_info < (3, 11):
         sys.exit("Python 3.11 or newer is required (tested on 3.14/3.15).")
     ensure_components()
@@ -273,7 +273,7 @@ def main() -> int:
             if not wait_health(name, f"http://127.0.0.1:{port}/api/health", proc, tmo):
                 raise SystemExit(1)
         url = f"http://127.0.0.1:{P['backend']}/"
-        say(f"\n  HIMDAL is running ->  {url}\n  (research use only; press Ctrl+C here to stop everything)\n")
+        say(f"\n  Heimdall is running ->  {url}\n  (research use only; press Ctrl+C here to stop everything)\n")
         if a.lan:
             ip = lan_ip()
             say(f"  From your phone (same Wi-Fi): http://{ip}:{P['backend']}/" if ip else "  --lan is on, but the PC's Wi-Fi address could not be detected: run ipconfig and use the IPv4 address with the port.")

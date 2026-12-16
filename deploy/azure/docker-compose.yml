@@ -1,4 +1,4 @@
-# HIMDAL on one Linux server (Azure VM). Run from this folder:  docker compose up -d --build
+# Heimdall on one Linux server (Azure VM). Run from this folder:  docker compose up -d --build
 # Only Caddy is published (80/443, HTTPS + password). The three services talk on a private network.
 name: himdal
 

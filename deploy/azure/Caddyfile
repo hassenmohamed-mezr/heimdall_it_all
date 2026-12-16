@@ -1,5 +1,5 @@
 # HTTPS with an automatic Let's Encrypt certificate for HIMDAL_DOMAIN (from .env).
-# The login is HIMDAL's own sign-in page (HIMDAL_AUTH_USER / HIMDAL_AUTH_HASH in .env).
+# The login is Heimdall's own sign-in page (HIMDAL_AUTH_USER / HIMDAL_AUTH_HASH in .env).
 {$HIMDAL_DOMAIN} {
 	encode zstd gzip
 

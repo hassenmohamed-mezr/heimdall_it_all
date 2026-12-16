@@ -1,11 +1,11 @@
-"""Create desktop icons for HIMDAL (run once, Windows).
+"""Create desktop icons for Heimdall (run once, Windows).
 
     python scripts\\make_shortcut.py
 
 Creates on your Desktop (any language / OneDrive-redirected Desktop works):
-  HIMDAL            - starts everything and opens the page on this PC
-  HIMDAL (phone)    - same, but also reachable from your phone on the same Wi-Fi (--lan)
-  Stop HIMDAL       - stops any HIMDAL services left running
+  Heimdall          - starts everything and opens the page on this PC
+  Heimdall (phone)  - same, but also reachable from your phone on the same Wi-Fi (--lan)
+  Stop Heimdall     - stops any Heimdall services left running
 A copy of each icon is also kept in the project's "shortcuts" folder.
 """
 from __future__ import annotations
@@ -75,9 +75,9 @@ if __name__ == "__main__":
     backup = ROOT / "shortcuts"
     backup.mkdir(exist_ok=True)
     items = [
-        ("HIMDAL", ROOT / "start.bat", "", "Start HIMDAL (research use only)"),
-        ("HIMDAL (phone)", ROOT / "start.bat", "--lan", "Start HIMDAL, also reachable from your phone on the same Wi-Fi"),
-        ("Stop HIMDAL", ROOT / "stop.bat", "", "Stop HIMDAL services"),
+        ("Heimdall", ROOT / "start.bat", "", "Start Heimdall (research use only)"),
+        ("Heimdall (phone)", ROOT / "start.bat", "--lan", "Start Heimdall, also reachable from your phone on the same Wi-Fi"),
+        ("Stop Heimdall", ROOT / "stop.bat", "", "Stop Heimdall services"),
     ]
     for name, target, args, desc in items:
         # WScript.Shell saves with the ANSI code page, so build the .lnk in an ASCII-only folder
@@ -88,5 +88,8 @@ if __name__ == "__main__":
         except OSError as e:
             sys.exit(f"created '{name}' in {backup} but could not copy it to the Desktop: {e}")
         print("  created on Desktop:", name)
+    for old in ("HIMDAL", "HIMDAL (phone)", "Stop HIMDAL"):          # this project's icons under its earlier name
+        for folder in (desk, backup):
+            (folder / f"{old}.lnk").unlink(missing_ok=True)
     print(f"\nDone. Desktop folder: {desk.name!r} (copies in {backup}).")
-    print("Double-click HIMDAL on your Desktop. To pin it: right-click -> Show more options -> Pin to taskbar.")
+    print("Double-click Heimdall on your Desktop. To pin it: right-click -> Show more options -> Pin to taskbar.")

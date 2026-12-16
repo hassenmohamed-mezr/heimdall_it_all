@@ -1,4 +1,4 @@
-# HIMDAL clinical risk service (BCSC v2). Build context: repo root.
+# Heimdall clinical risk service (BCSC v2). Build context: repo root.
 FROM python:3.14-slim
 ENV PYTHONUTF8=1 PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app

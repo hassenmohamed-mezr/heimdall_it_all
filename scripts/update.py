@@ -1,4 +1,4 @@
-"""Update HIMDAL from GitHub: the umbrella repo itself and the four components.
+"""Update Heimdall from GitHub: the umbrella repo itself and the four components.
 
     python scripts/update.py              # fetch, show what is new, fast-forward whatever can be merged safely
     python scripts/update.py --check      # only report, change nothing
@@ -108,7 +108,7 @@ def main() -> int:
         a.commit = True
     if subprocess.run(["git", "--version"], capture_output=True).returncode != 0:
         sys.exit("git is not installed")
-    say("\n=== HIMDAL update ===")
+    say("\n=== Heimdall update ===")
     assets_before = sha256_file(ROOT / "assets.json") if (ROOT / "assets.json").exists() else ""
     umb = update_umbrella(a.check)
     results = {k: update_component(k, a.check) for k in COMPONENTS}
