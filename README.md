@@ -42,6 +42,7 @@ The demo mammograms are RSNA research images, so they are not in the repository.
 | Latest results and recorded details, under the patient's phone number | `components/backend/data/patients.json`, so the assistant still knows them after a restart |
 | Groq keys added on the screen | `components/backend/data/groq_keys.json` |
 | Uploaded images | Not saved |
+| Welcome music, chosen under Settings | `components/backend/data/music/` and `music.json` |
 
 **Remove patient** deletes her from both the browser and `patients.json`. The `data` folder is never committed to git.
 
